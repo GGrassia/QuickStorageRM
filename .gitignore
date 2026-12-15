@@ -2,3 +2,9 @@
 *.apk
 *.ipa
 *.app
+*.AppImage
+/AppDir/
+/.tools/
+.DS_Store
+/rmsync
+/rmsync-gui
