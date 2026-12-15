@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Compila CLI e GUI su macOS e crea RMsync.app.
+# Compila CLI e GUI su macOS e crea QuickStorageRM.app.
 set -euo pipefail
 cd "$(dirname "$0")"
 
-go build -o rmsync ./cmd/rmsync
-go build -o rmsync-gui ./cmd/rmsync-gui
+go build -o quickstoragerm ./cmd/quickstoragerm
+go build -o quickstoragerm-gui ./cmd/quickstoragerm-gui
 
 FYNE="${FYNE:-$(go env GOPATH)/bin/fyne}"
 if [ ! -x "$FYNE" ]; then
@@ -12,18 +12,18 @@ if [ ! -x "$FYNE" ]; then
   go install fyne.io/tools/cmd/fyne@latest
 fi
 
-rm -rf RMsync.app
-"$FYNE" package -os darwin -name RMsync -app-id dev.rmsync.app \
-  -src ./cmd/rmsync-gui -icon "$PWD/assets/icon.png" \
+rm -rf QuickStorageRM.app
+"$FYNE" package -os darwin -name QuickStorageRM -app-id com.ggrassia.quickstoragerm \
+  -src ./cmd/quickstoragerm-gui -icon "$PWD/assets/icon.png" \
   -app-version 1.0.0 -release
 
 # macOS 15+ richiede una descrizione per l'accesso alla rete locale:
 # senza questa chiave l'app avviata dal Finder non riesce a raggiungere il tablet.
-PLIST="RMsync.app/Contents/Info.plist"
-/usr/libexec/PlistBuddy -c "Add :NSLocalNetworkUsageDescription string 'RMsync si collega al reMarkable attraverso la rete locale USB.'" "$PLIST" 2>/dev/null \
-  || /usr/libexec/PlistBuddy -c "Set :NSLocalNetworkUsageDescription 'RMsync si collega al reMarkable attraverso la rete locale USB.'" "$PLIST"
+PLIST="QuickStorageRM.app/Contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Add :NSLocalNetworkUsageDescription string 'QuickStorageRM si collega al reMarkable attraverso la rete locale USB.'" "$PLIST" 2>/dev/null \
+  || /usr/libexec/PlistBuddy -c "Set :NSLocalNetworkUsageDescription 'QuickStorageRM si collega al reMarkable attraverso la rete locale USB.'" "$PLIST"
 /usr/libexec/PlistBuddy -c "Set :LSApplicationCategoryType public.app-category.utilities" "$PLIST" 2>/dev/null || true
 
-codesign --force --deep --sign - RMsync.app
+codesign --force --deep --sign - QuickStorageRM.app
 
-echo "ok: RMsync.app"
+echo "ok: QuickStorageRM.app"

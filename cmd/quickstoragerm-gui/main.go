@@ -1,4 +1,4 @@
-// rmsync-gui: interfaccia grafica (Fyne) per trasferire file da/verso il reMarkable.
+// quickstoragerm-gui: interfaccia grafica (Fyne) per trasferire file da/verso il reMarkable.
 // Stesso codice per Windows, macOS, Linux, Android e iOS.
 package main
 
@@ -19,9 +19,9 @@ import (
 	"fyne.io/fyne/v2/theme"
 	"fyne.io/fyne/v2/widget"
 
-	"rmsync/device"
-	"rmsync/transfer"
-	"rmsync/transport/usbweb"
+	"github.com/GGrassia/QuickStorageRM/device"
+	"github.com/GGrassia/QuickStorageRM/transfer"
+	"github.com/GGrassia/QuickStorageRM/transport/usbweb"
 )
 
 const (
@@ -56,8 +56,8 @@ type ui struct {
 }
 
 func main() {
-	a := app.NewWithID("dev.rmsync.app")
-	u := &ui{app: a, win: a.NewWindow("rmsync"), sel: -1}
+	a := app.NewWithID("com.ggrassia.quickstoragerm")
+	u := &ui{app: a, win: a.NewWindow("QuickStorageRM"), sel: -1}
 	u.build()
 	u.win.Resize(fyne.NewSize(720, 560))
 	u.connect()

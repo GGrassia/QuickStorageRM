@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"rmsync/device"
+	"github.com/GGrassia/QuickStorageRM/device"
 )
 
 // Logger riceve messaggi di avanzamento leggibili (può essere nil).
@@ -71,7 +71,7 @@ func DownloadTo(ctx context.Context, dev device.Device, it device.Item, f device
 	if err := os.MkdirAll(filepath.Dir(local), 0o755); err != nil {
 		return err
 	}
-	tmp, err := os.CreateTemp(filepath.Dir(local), ".rmsync-*")
+	tmp, err := os.CreateTemp(filepath.Dir(local), ".quickstoragerm-*")
 	if err != nil {
 		return err
 	}

@@ -1,4 +1,4 @@
-module rmsync
+module github.com/GGrassia/QuickStorageRM
 
 go 1.22.0
 

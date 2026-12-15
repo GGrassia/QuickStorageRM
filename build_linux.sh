@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compila CLI e GUI su Linux (anche WSL) e crea RMsync-<arch>.AppImage.
+# Compila CLI e GUI su Linux (anche WSL) e crea QuickStorageRM-<arch>.AppImage.
 # Dipendenze (Ubuntu/Debian/WSL):
 #   sudo apt update && sudo apt install -y gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols curl
 # Serve Go >= 1.22 nel PATH.
@@ -21,23 +21,23 @@ case "$ARCH" in
   *) echo "architettura non supportata: $ARCH" >&2; exit 1 ;;
 esac
 
-go build -o rmsync ./cmd/rmsync
-go build -o rmsync-gui ./cmd/rmsync-gui
+go build -o quickstoragerm ./cmd/quickstoragerm
+go build -o quickstoragerm-gui ./cmd/quickstoragerm-gui
 
 rm -rf AppDir
 mkdir -p AppDir/usr/bin
-cp rmsync-gui AppDir/usr/bin/rmsync-gui
-cp rmsync AppDir/usr/bin/rmsync
-cp assets/icon.png AppDir/rmsync.png
+cp quickstoragerm-gui AppDir/usr/bin/quickstoragerm-gui
+cp quickstoragerm AppDir/usr/bin/quickstoragerm
+cp assets/icon.png AppDir/quickstoragerm.png
 cp assets/icon.png AppDir/.DirIcon
 
-cat > AppDir/rmsync.desktop <<'EOF'
+cat > AppDir/quickstoragerm.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
-Name=RMsync
+Name=QuickStorageRM
 Comment=Trasferisci file da e verso il reMarkable via USB
-Exec=rmsync-gui
-Icon=rmsync
+Exec=quickstoragerm-gui
+Icon=quickstoragerm
 Categories=Utility;
 Terminal=false
 EOF
@@ -45,7 +45,7 @@ EOF
 cat > AppDir/AppRun <<'EOF'
 #!/bin/sh
 HERE="$(dirname "$(readlink -f "$0")")"
-exec "$HERE/usr/bin/rmsync-gui" "$@"
+exec "$HERE/usr/bin/quickstoragerm-gui" "$@"
 EOF
 chmod +x AppDir/AppRun
 
@@ -60,7 +60,7 @@ fi
 rm -rf "$TOOLS/squashfs-root"
 (cd "$TOOLS" && "./appimagetool-$ARCH.AppImage" --appimage-extract >/dev/null)
 
-OUT="RMsync-$ARCH.AppImage"
+OUT="QuickStorageRM-$ARCH.AppImage"
 rm -f "$OUT"
 ARCH="$ARCH" "$TOOLS/squashfs-root/AppRun" AppDir "$OUT"
 chmod +x "$OUT"

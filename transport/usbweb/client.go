@@ -27,7 +27,7 @@ import (
 	"sync"
 	"time"
 
-	"rmsync/device"
+	"github.com/GGrassia/QuickStorageRM/device"
 )
 
 var contentTypes = map[string]string{

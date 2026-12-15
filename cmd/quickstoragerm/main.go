@@ -1,8 +1,8 @@
-// rmsync: trasferisci file da e verso un reMarkable.
+// quickstoragerm: trasferisci file da e verso un reMarkable.
 //
-//	rmsync ls [-l] [-r] [percorso]
-//	rmsync get [-f pdf|rmdoc] [-o dir] [-force] <percorso>...
-//	rmsync put [-to /cartella] [-force] <file|dir>...
+//	quickstoragerm ls [-l] [-r] [percorso]
+//	quickstoragerm get [-f pdf|rmdoc] [-o dir] [-force] <percorso>...
+//	quickstoragerm put [-to /cartella] [-force] <file|dir>...
 package main
 
 import (
@@ -14,14 +14,14 @@ import (
 	"os/signal"
 	"text/tabwriter"
 
-	"rmsync/device"
-	"rmsync/transfer"
-	"rmsync/transport/usbweb"
+	"github.com/GGrassia/QuickStorageRM/device"
+	"github.com/GGrassia/QuickStorageRM/transfer"
+	"github.com/GGrassia/QuickStorageRM/transport/usbweb"
 )
 
 func main() {
-	modelID := flag.String("model", envOr("RMSYNC_MODEL", "rm2"), "modello: rm1, rm2, rmpp, rmppm")
-	host := flag.String("host", os.Getenv("RMSYNC_HOST"), "indirizzo del tablet (default: quello USB del modello)")
+	modelID := flag.String("model", envOr("QSRM_MODEL", "rm2"), "modello: rm1, rm2, rmpp, rmppm")
+	host := flag.String("host", os.Getenv("QSRM_HOST"), "indirizzo del tablet (default: quello USB del modello)")
 	flag.Usage = usage
 	flag.Parse()
 
@@ -66,10 +66,10 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprint(os.Stderr, `rmsync - trasferisci file da/verso il reMarkable
+	fmt.Fprint(os.Stderr, `quickstoragerm - trasferisci file da/verso il reMarkable
 
 Uso:
-  rmsync [-model rm2] [-host 10.11.99.1] <comando> [opzioni]
+  quickstoragerm [-model rm2] [-host 10.11.99.1] <comando> [opzioni]
 
 Comandi:
   ls  [-l] [-r] [percorso]                 elenca documenti e cartelle
@@ -80,9 +80,9 @@ Comandi:
   models                                   modelli supportati
 
 Esempi:
-  rmsync ls -r
-  rmsync get -o ./backup /
-  rmsync put -to /Libri *.epub
+  quickstoragerm ls -r
+  quickstoragerm get -o ./backup /
+  quickstoragerm put -to /Libri *.epub
 `)
 }
 

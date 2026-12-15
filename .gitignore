@@ -6,7 +6,7 @@
 /AppDir/
 /.tools/
 .DS_Store
-/rmsync
-/rmsync-gui
+/quickstoragerm
+/quickstoragerm-gui
 /build/
 /dist/

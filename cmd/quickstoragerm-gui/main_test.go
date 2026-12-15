@@ -16,7 +16,7 @@ import (
 )
 
 // Avvia la GUI con il renderer di test contro un tablet finto, naviga in una
-// cartella e (se RMSYNC_SHOT è impostata) salva uno screenshot PNG.
+// cartella e (se QSRM_SHOT è impostata) salva uno screenshot PNG.
 func TestGUI(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch strings.TrimPrefix(r.URL.Path, "/documents/") {
@@ -32,7 +32,7 @@ func TestGUI(t *testing.T) {
 
 	a := test.NewApp()
 	a.Settings().SetTheme(theme.DefaultTheme())
-	u := &ui{app: a, win: a.NewWindow("rmsync"), sel: -1}
+	u := &ui{app: a, win: a.NewWindow("QuickStorageRM"), sel: -1}
 	u.build()
 	u.win.Resize(fyne.NewSize(720, 560))
 	u.host.SetText(strings.TrimPrefix(srv.URL, "http://"))
@@ -56,16 +56,16 @@ func TestGUI(t *testing.T) {
 	shot(t, u, "gui-libri.png")
 }
 
-// TestGUILive collega la GUI a un tablet vero (RMSYNC_LIVE_HOST=10.11.99.1)
+// TestGUILive collega la GUI a un tablet vero (QSRM_LIVE_HOST=10.11.99.1)
 // e apre la prima cartella. Salta se la variabile non è impostata.
 func TestGUILive(t *testing.T) {
-	host := os.Getenv("RMSYNC_LIVE_HOST")
+	host := os.Getenv("QSRM_LIVE_HOST")
 	if host == "" {
-		t.Skip("RMSYNC_LIVE_HOST non impostata")
+		t.Skip("QSRM_LIVE_HOST non impostata")
 	}
 	a := test.NewApp()
 	a.Settings().SetTheme(theme.DefaultTheme())
-	u := &ui{app: a, win: a.NewWindow("rmsync"), sel: -1}
+	u := &ui{app: a, win: a.NewWindow("QuickStorageRM"), sel: -1}
 	u.build()
 	u.win.Resize(fyne.NewSize(720, 560))
 	u.host.SetText(host)
@@ -101,7 +101,7 @@ func waitFor(t *testing.T, cond func() bool) {
 }
 
 func shot(t *testing.T, u *ui, name string) {
-	dir := os.Getenv("RMSYNC_SHOT")
+	dir := os.Getenv("QSRM_SHOT")
 	if dir == "" {
 		return
 	}

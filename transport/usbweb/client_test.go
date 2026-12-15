@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"rmsync/device"
+	"github.com/GGrassia/QuickStorageRM/device"
 )
 
 // fakeTablet emula la USB web interface (stile firmware vecchio: solo POST su /documents).
