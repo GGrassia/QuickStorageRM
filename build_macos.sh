@@ -15,7 +15,7 @@ fi
 rm -rf QuickStorageRM.app
 "$FYNE" package -os darwin -name QuickStorageRM -app-id com.ggrassia.quickstoragerm \
   -src ./cmd/quickstoragerm-gui -icon "$PWD/assets/icon.png" \
-  -app-version 1.0.0 -release
+  -app-version 1.1.0 -release
 
 # macOS 15+ richiede una descrizione per l'accesso alla rete locale:
 # senza questa chiave l'app avviata dal Finder non riesce a raggiungere il tablet.
