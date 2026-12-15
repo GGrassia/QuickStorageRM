@@ -2,6 +2,64 @@
 
 Trasferisci file da e verso un reMarkable (per ora via USB).
 
+## Installazione su macOS (CaskHub o Homebrew)
+
+RMsync per macOS è distribuito come app `RMsync.app` tramite il tap Homebrew [GGrassia/homebrew-tap](https://github.com/GGrassia/homebrew-tap). Il cask compila l'app **sul Mac dell'utente** dai sorgenti e la installa in `/Applications`: non serve compilare a mano dal terminale. La compilazione è locale, quindi l'app non ha la quarantena di Gatekeeper e si apre al doppio clic anche senza una firma Developer ID. Viene compilata per l'architettura del Mac: arm64 su Apple Silicon, x86-64 su Intel. La prima installazione richiede qualche minuto perché scarica Go (se manca), le dipendenze di Fyne e la CLI di Fyne.
+
+### Con CaskHub (consigliato per la maggior parte degli utenti)
+
+[CaskHub](https://caskhub.app/) è un'app macOS gratuita e open source che offre un'interfaccia grafica per Homebrew Cask, senza bisogno di usare il terminale. Esegue il vero `brew`, quindi RMsync resta gestibile anche da riga di comando. Richiede macOS 15.6 o successivo e Homebrew (CaskHub può installarlo guidandoti se manca).
+
+RMsync è pubblicato in un tap di terze parti, non nel catalogo ufficiale Homebrew: non comparirà in Discover, Top Charts o nelle categorie di CaskHub, ma nella sezione **Taps** dopo aver aggiunto `ggrassia/tap`.
+
+1. Installa CaskHub da <https://caskhub.app/> oppure con:
+
+   ```bash
+   brew install --cask caskhub
+   ```
+
+2. Apri CaskHub e seleziona **Taps** nella barra laterale. Se la voce non è visibile, attivala in Impostazioni → **Show Taps**.
+3. Clicca **+** (**Add Tap**) in alto, oppure **Add Tap** nella schermata vuota.
+4. Nel campo incolla il comando completo del pacchetto:
+
+   ```bash
+   brew install --cask ggrassia/tap/rmsync
+   ```
+
+   CaskHub riconosce il comando, aggiunge il tap `ggrassia/tap` e propone di installare `rmsync` con una finestra "Install rmsync?" che avvisa che il cask viene da `ggrassia/tap`, non da Homebrew, e che installarlo autorizza Homebrew a eseguire il suo codice su questo Mac. In alternativa puoi incollare `ggrassia/tap` (o l'URL `https://github.com/GGrassia/homebrew-tap`), cliccare **Add Tap**, scegliere RMsync dalla sezione **Taps** e cliccare **Install**: in questo caso compare l'avviso "Trust and install rmsync from ggrassia/tap?".
+5. Clicca **Install** per confermare. Da quel momento Homebrew è autorizzato a caricare il cask ed eseguire il suo script di compilazione su questo Mac.
+6. Attendi qualche minuto. CaskHub mostra lo stato dell'operazione, ma la compilazione locale può restare a lungo sulla fase di installazione senza messaggi nuovi: è normale. Non chiudere CaskHub durante la compilazione.
+   - Se macOS chiede il permesso **App Management**, abilitalo in Impostazioni di Sistema → Privacy e Sicurezza → App Management per CaskHub (o per il Terminale, se usi Homebrew da riga di comando), poi riprova.
+   - Se CaskHub segnala che il tap non è affidabile, esegui una volta da Terminale `brew trust ggrassia/tap` e riprova da CaskHub.
+   - Se hai già un `RMsync.app` aperto, chiudilo prima di installare o aggiornare.
+7. Al termine `RMsync.app` è in `/Applications`. La trovi anche in CaskHub sotto **Taps** e **Library → Installed**. Al primo avvio macOS può chiedere di consentire l'accesso ai **dispositivi sulla rete locale**: clicca **Consenti** (oppure abilita RMsync in Impostazioni di Sistema → Privacy e Sicurezza → Rete locale), altrimenti l'app non riesce a parlare con il tablet.
+
+**Aggiornare e disinstallare con CaskHub**
+
+- CaskHub aggiorna periodicamente i tap e controlla gli aggiornamenti con `brew outdated`. Quando viene pubblicata una nuova versione di RMsync, l'app compare in **Library → Updates**: clicca **Update** e attendi la nuova compilazione locale. Puoi forzare il controllo dei tap con **Refresh Taps** nella sezione Taps o **Refresh Updates** in Updates.
+- Per disinstallare, seleziona RMsync in **Taps** o **Library → Installed** e scegli **Uninstall**. Se CaskHub propone **Trust and Uninstall**, la conferma serve a completare la disinstallazione.
+- CaskHub permette anche di bloccare gli aggiornamenti di un cask (**Pin**) e di gestire i tap di terze parti come qualsiasi altro cask Homebrew.
+
+### Da Terminale con Homebrew
+
+```bash
+brew tap ggrassia/tap
+brew trust ggrassia/tap          # Homebrew 7 richiede di fidarsi esplicitamente dei tap di terze parti
+brew install --cask ggrassia/tap/rmsync
+```
+
+Su versioni più vecchie di Homebrew senza il comando `brew trust`, salta quella riga: Homebrew chiede conferma al momento dell'installazione.
+
+```bash
+brew update && brew upgrade --cask rmsync      # aggiorna
+brew reinstall --cask rmsync                   # ricompila da zero
+brew uninstall --cask rmsync                   # disinstalla
+```
+
+Maggiori dettagli su trust, permessi, aggiornamenti e disinstallazione sono nel [README del tap](https://github.com/GGrassia/homebrew-tap).
+
+Se macOS chiede il permesso **Rete locale** al primo avvio di `RMsync.app`, consentilo: è necessario per raggiungere il tablet su `10.11.99.1`.
+
 ## Preparazione del tablet
 1. Collega il reMarkable via USB e sbloccalo.
 2. Impostazioni → Archiviazione → attiva **USB web interface**.
