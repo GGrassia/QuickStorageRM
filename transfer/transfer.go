@@ -83,6 +83,10 @@ func DownloadTo(ctx context.Context, dev device.Device, it device.Item, f device
 	if err := tmp.Close(); err != nil {
 		return err
 	}
+	// CreateTemp crea il file con permessi 0600: usiamo quelli normali di un file scaricato.
+	if err := os.Chmod(tmp.Name(), 0o644); err != nil {
+		return err
+	}
 	if err := os.Rename(tmp.Name(), local); err != nil {
 		return err
 	}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Compila CLI e GUI su Linux (anche WSL) e crea RMsync-<arch>.AppImage.
 # Dipendenze (Ubuntu/Debian/WSL):
-#   sudo apt update && sudo apt install -y gcc libgl1-mesa-dev xorg-dev curl
+#   sudo apt update && sudo apt install -y gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols curl
 # Serve Go >= 1.22 nel PATH.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -11,7 +11,7 @@ if ! command -v go >/dev/null 2>&1; then
   exit 1
 fi
 if ! command -v gcc >/dev/null 2>&1; then
-  echo "errore: gcc non trovato. Installa: sudo apt install gcc libgl1-mesa-dev xorg-dev" >&2
+  echo "errore: gcc non trovato. Installa: sudo apt install gcc libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols" >&2
   exit 1
 fi
 

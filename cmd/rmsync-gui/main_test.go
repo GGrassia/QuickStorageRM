@@ -56,6 +56,36 @@ func TestGUI(t *testing.T) {
 	shot(t, u, "gui-libri.png")
 }
 
+// TestGUILive collega la GUI a un tablet vero (RMSYNC_LIVE_HOST=10.11.99.1)
+// e apre la prima cartella. Salta se la variabile non è impostata.
+func TestGUILive(t *testing.T) {
+	host := os.Getenv("RMSYNC_LIVE_HOST")
+	if host == "" {
+		t.Skip("RMSYNC_LIVE_HOST non impostata")
+	}
+	a := test.NewApp()
+	a.Settings().SetTheme(theme.DefaultTheme())
+	u := &ui{app: a, win: a.NewWindow("rmsync"), sel: -1}
+	u.build()
+	u.win.Resize(fyne.NewSize(720, 560))
+	u.host.SetText(host)
+	u.connect()
+	waitFor(t, func() bool { return u.cancel == nil && len(u.stack) == 1 && len(u.items) > 0 })
+	t.Logf("radice: %d elementi", len(u.items))
+	shot(t, u, "live-root.png")
+
+	for i, it := range u.items {
+		if it.IsFolder {
+			u.list.Select(i)
+			want := "/" + it.Name
+			waitFor(t, func() bool { return u.cancel == nil && u.pathLbl.Text == want })
+			t.Logf("%s: %d elementi", u.pathLbl.Text, len(u.items))
+			shot(t, u, "live-folder.png")
+			break
+		}
+	}
+}
+
 func waitFor(t *testing.T, cond func() bool) {
 	t.Helper()
 	deadline := time.Now().Add(5 * time.Second)

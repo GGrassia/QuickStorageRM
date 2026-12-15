@@ -145,7 +145,9 @@ func printItems(rows []named, long bool) {
 		kind, pages, size, mod := "dir", "", "", ""
 		if !r.it.IsFolder {
 			kind = r.it.FileType
-			pages = fmt.Sprintf("%dp", r.it.Pages)
+			if r.it.Pages > 0 { // non tutti i firmware lo forniscono
+				pages = fmt.Sprintf("%dp", r.it.Pages)
+			}
 			size = device.HumanSize(r.it.Size)
 		}
 		if !r.it.Modified.IsZero() {
