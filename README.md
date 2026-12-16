@@ -102,3 +102,6 @@ Il core è solo libreria standard, quindi è riusabile da una GUI Fyne o con `go
 ## Limiti della USB web interface
 - Upload solo PDF ed EPUB; non si possono creare cartelle.
 - Nessuna cancellazione o rinomina.
+
+## Licenza
+QuickStorageRM è rilasciato sotto licenza MIT. Vedi il file [LICENSE](LICENSE).
